@@ -1,0 +1,479 @@
+/* Variáveis para fácil personalização */
+:root {
+    /* NOVO TEMA: Dark Blue Theme */
+    --fundo-principal: #0F1626;      /* Fundo muito escuro, quase preto-azulado */
+    --cor-secundaria: #00000081;      /* Fundo dos cards (azul escuro) */
+    --cor-destaque: #00BCD4;        /* Cor de destaque (Ciano/Azul claro) */
+    --cor-titulos: #2dd3e9;         /* Títulos (Ciano mais claro) */
+    --cor-texto: #ffffff; 
+    --padding-geral: 2rem; /* 32px */
+    --gap-geral: 1rem; 
+    --borda-raio: .8rem; 
+    --borda-raio-destaque: 1.5rem; 
+    
+    /* CORREÇÃO PARA 2rem TOP E 2rem BOTTOM: (Top: 2rem + Bottom: 2rem) = 4rem */
+    --total-padding-vertical: 4rem;
+}
+
+body {
+    /*background-color: var(--fundo-principal);*/
+    background: url(/imgs/fundo/fun01.jpg) no-repeat center center / cover;
+    color: var(--cor-texto);
+    font-family: Arial, sans-serif;
+    margin: 0;
+    overflow: hidden; 
+    height: 100vh;
+}
+
+/* Estrutura do Grid (Corrigido para o espaçamento) */
+.grid-container {
+    /* Subtrai o padding vertical total (4rem) do 100vh */
+    height: calc(100vh - var(--total-padding-vertical)); 
+    
+    gap: var(--gap-geral);
+    /* Aplica 2rem em todas as direções (Topo, Direita, Fundo, Esquerda) */
+    padding: var(--padding-geral); 
+    
+    display: grid;
+    grid-template-rows: repeat(6, 1fr); 
+    grid-template-columns: repeat(6, 1fr);
+}
+
+.grid-container > section {
+    padding: var(--padding-geral);
+    border-radius: var(--borda-raio);
+    background-color: var(--cor-secundaria);
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+}
+
+/* ----------------------------------- */
+/* Mapeamento do Layout do Grid (A, B, C, D, E, F) */
+/* ----------------------------------- */
+
+.not_interna {
+    grid-row: 1/6;
+    grid-column: 1/3;
+}
+
+.not_interna .conteudo-noticia {
+    /* ... */
+    align-items: center; 
+    text-align: center;
+}
+
+.video {
+    grid-row: 1/6;
+    grid-column: 3/7;
+    padding: 0; 
+    overflow: hidden;
+    border-radius: var(--borda-raio); 
+    /* MANTIDO: ESSENCIAL PARA CENTRALIZAR */
+    display: flex; 
+    justify-content: center; /* Centraliza horizontalmente */
+    align-items: center;     /* Centraliza verticalmente */
+}
+
+.aniversariante {
+    grid-row: 6/7;
+    grid-column: 1/3;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    flex-direction: row;
+    text-align: center;
+    /* ESSENCIAL: Permite que o canvas flutue dentro dele */
+    position: relative; 
+    /* Garante que o confete não saia do container */
+    overflow: hidden;
+}
+
+.confetti-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Garante que o canvas fique no topo do conteúdo, mas abaixo dos elementos de texto/imagem */
+    z-index: 10; 
+    /* Torna o canvas clicável (caso você queira, mas confete.js gerencia isso) */
+    pointer-events: none; 
+}
+
+.dollar_hoje {
+    grid-row: 6/7;
+    grid-column: 3/4;
+    justify-content: center;
+    text-align: center;
+}
+
+/* style.css */
+
+/* ... (seus estilos existentes) ... */
+
+/* Horários */
+.hora_mundial {
+    grid-row: 6/7;
+    grid-column: 4/5;
+    /* NOVO: Centraliza o texto dentro da seção */
+    text-align: center; 
+}
+
+/* NOVO: Estilo para os Títulos dentro da seção Horários */
+.hora_mundial h3 {
+    margin-bottom: 1rem; /* Dá um pequeno espaço após o título */
+}
+
+/* NOVO: Estilo para o componente principal da hora */
+.hora_mundial .hora-valor {
+    /* Troca de 'Orbitron' para 'Dosis' */
+    font-family: 'Dosis', sans-serif; 
+    font-weight: 500; /* Uso de um peso mais leve para destacar a hora */
+    font-size: 1.8rem; /* Aumentado ligeiramente para mais impacto */
+    color: var(); 
+}
+
+/* NOVO: Estilo para cada linha de horário (ajuste) */
+.hora_mundial > div { 
+    font-size: 1.1rem; /* Reduzimos um pouco o tamanho do texto do local */
+    margin-bottom: 0.8rem; 
+    color: var(--cor-texto); 
+    /* Adicionamos Dosis aqui também para manter o visual uniforme */
+    font-family: 'Dosis', sans-serif; 
+}
+
+/* Mantém a data menor */
+.hora_mundial small {
+    display: block; 
+    font-size: 0.8rem;
+    font-weight: 500; /* Peso médio para a data */
+    color: rgba(255, 255, 255, 0.7);
+    margin-top: 0.2rem;
+}
+/* O layout da seção Tempo será redefinido abaixo */
+.prev_tempo {
+    grid-row: 6/7;
+    grid-column: 5/7;
+    display: grid;
+    /* Ajustado para ter 2 colunas */
+    grid-template-columns: 1fr 1fr;
+    /* Linha do título, linha do local, linha do clima atual, linha da previsão de dias */
+    grid-template-rows: auto auto 1fr auto; 
+    gap: 0.5rem;
+}
+
+/* ----------------------------------- */
+/* Ajuste para Arredondamento da Última Linha */
+/* ----------------------------------- */
+.aniversariante,
+.dollar_hoje,
+.hora_mundial,
+.prev_tempo {
+    /* Aplica o raio maior apenas nos cantos inferiores */
+    border-bottom-left-radius: var(--borda-raio-destaque);
+    border-bottom-right-radius: var(--borda-raio-destaque);
+}
+
+/* ----------------------------------- */
+/* Estilos dos Componentes */
+/* ----------------------------------- */
+
+/* Títulos das Seções (H3) */
+.grid-container h3 {
+    margin-top: 0;
+    color: var(--cor-titulos);
+}
+
+/* Notícia */
+.not_interna .conteudo-noticia {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    text-align: center;
+}
+
+.not_interna img {
+    max-width: 80%;
+    max-height: 50%;
+    object-fit: contain;
+    border-radius: var(--borda-raio);
+    margin-bottom: 1rem;
+}
+
+/* Vídeo */
+.embed-container {
+    position: relative;
+    /* Remover ou comentar o padding-bottom padrão pode ajudar na centralização vertical */
+    /* padding-bottom: 56.25%; */ 
+    
+    /* NOVO: Garante que o container ocupe a altura MÁXIMA da seção */
+    height: 100%; 
+    /* Garante que o container ocupe a largura MÁXIMA da seção */
+    width: 100%; 
+    
+    /* NOVO: Usaremos um truque CSS para manter o Aspect Ratio 16:9 */
+    max-width: 100%;
+    /* Altura máxima baseada no aspecto 16:9 da largura MÁXIMA */
+    max-height: calc(100vw / (6 / 4) * 0.5625); 
+    /* A altura do vídeo é 9/16 (0.5625) de sua largura. 
+       A largura do grid é 4/6 do viewport. Isso é complexo demais. */
+}
+.embed-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: var(--borda-raio); 
+}
+
+/* Aniversariante */
+.avatar-aniversariante {
+    position: relative;
+    width: 150px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.avatar-aniversariante img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--cor-destaque);
+}
+.icone-presente {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    background-color: var(--cor-destaque);
+    border-radius: 50%;
+    padding: 0.5rem;
+    line-height: 1;
+}
+
+/* Câmbio e Horários */
+.dollar_hoje h3, .hora_mundial h3 {
+    text-align: center;
+    margin-top: 0;
+    color: var(--cor-titulos);
+}
+#cambio-valor {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #4CAF50; 
+}
+#cambio-valor small {
+    font-size: 1rem;
+    color: var(--cor-texto);
+}
+
+/* Horários */
+.hora_mundial > div { 
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+/* ----------------------------------- */
+/* Previsão do Tempo (Layout Modificado) */
+/* ----------------------------------- */
+
+.prev_tempo h3 {
+    grid-column: 1/3;
+}
+
+#tempo-local {
+    grid-column: 1/3;
+    font-weight: bold;
+    font-size: 1.1rem;
+    /* color: var(--cor-titulos); */
+    margin-bottom: 0.5rem;
+}
+
+/* Wrapper que agrupa a temperatura (esquerda) e a descrição (direita) */
+.tempo-atual-wrapper {
+    grid-column: 1/3; /* Ocupa as duas colunas */
+    grid-row: 3/4; /* Terceira linha do grid interno da seção Tempo */
+    display: flex; 
+    justify-content: space-between; /* Empurra para as extremidades */
+    align-items: center;
+    padding-bottom: 1rem; 
+}
+
+#tempo-temp {
+    /* AUMENTO DA FONTE e alinhamento à esquerda */
+    font-size: 4rem; /* Aumentado para 4rem */
+    font-weight: bold;
+    line-height: 1;
+    text-align: left; 
+}
+
+#tempo-descricao {
+    /* Ícone e texto ficam alinhados à direita */
+    font-size: 2.5em; 
+    align-self: center;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end; /* Alinha o conteúdo à direita (Ícone/Texto) */
+    justify-content: center;
+    text-align: right;
+    line-height: 1;
+}
+
+#tempo-descricao i {
+    font-size: 2.5rem; /* Aumenta o tamanho do ícone */
+    color: var(--cor-destaque);
+    margin-bottom: 0.5rem;
+}
+
+/* Lista de Previsão de Dias */
+#tempo-previsao-lista {
+    grid-column: 1/3;
+    grid-row: 4/5; /* Quarta linha do grid interno da seção Tempo */
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.5rem;
+}
+
+.previsao-dia {
+    font-size: 0.8rem;
+    margin: 0.2rem 0;
+    color: var(--cor-destaque); /* <<--- ISSO PRECISA SER REMOVIDO/COMENTADO */
+}
+.previsao-dia i {
+    font-size: 1.5rem;
+    margin: 0.2rem 0;
+    color: var(--cor-destaque);
+}
+
+/* =================================== */
+/* NOVO AJUSTE: AJUSTES PARA TELAS 4K (3840x2160) */
+/* Espaçamento reduzido para caber o vídeo */
+/* =================================== */
+
+@media screen and (min-width: 3000px) and (min-height: 1800px) {
+    /* Aumenta o tamanho da fonte base do HTML para escalar todas as unidades REM */
+    /* 1rem padrão = 16px. Aqui, 1rem = 30px (quase 2x o padrão) */
+    html {
+        font-size: 187.5%; /* Isso torna 1rem = 30px */
+    }
+
+    /* Reduzindo o espaçamento (padding e gap) para caber o grid na tela 4K */
+    :root {
+        --padding-geral: 2.5rem; /* Antes 4rem. Reduzido para 2.5rem (75px) */
+        --gap-geral: 1.5rem;     /* Antes 2.5rem. Reduzido para 1.5rem (45px) */
+        --borda-raio: 1.2rem; 
+        --borda-raio-destaque: 2rem; 
+        --total-padding-vertical: 5rem; /* 2.5rem top + 2.5rem bottom */
+    }
+
+    /* Grid Container: Aplica os novos paddings e gaps */
+    .grid-container {
+        padding: var(--padding-geral);
+        gap: var(--gap-geral);
+        height: calc(100vh - var(--total-padding-vertical)); 
+    }
+    
+    /* Títulos: Aumenta o tamanho dos títulos principais */
+    .grid-container h3 {
+        font-size: 1.6rem; /* Será 48px */
+    }
+
+    /* Notícia: Aumenta o tamanho da imagem e garante centralização */
+    .not_interna img {
+        max-width: 90%; 
+        max-height: 60%; 
+    }
+    .not_interna p {
+        font-size: 1rem; /* Será 30px */
+    }
+
+    /* =================================== */
+    /* Aniversariante */
+    /* =================================== */
+    .aniversariante {
+        justify-content: space-around; 
+        align-items: center; 
+    }
+
+    .avatar-aniversariante {
+        width: 12rem; /* Reduzido para caber melhor */
+    }
+    .avatar-aniversariante img {
+        width: 8rem; /* Será 240px */
+        height: 8rem; 
+        border: 5px solid var(--cor-destaque);
+    }
+    .icone-presente {
+        right: 1rem;
+        bottom: 1rem;
+        padding: 0.6rem;
+        font-size: 1.2rem; 
+    }
+    
+    .aniversariante h3 {
+        font-size: 1.8rem; /* Nome: 54px */
+    }
+    .aniversariante p {
+        font-size: 1rem; /* Data/Setor: 30px */
+    }
+
+    /* =================================== */
+    /* Câmbio, Horários e Tempo (DIMINUÍDOS) */
+    /* =================================== */
+    
+    /* Câmbio */
+    #cambio-valor {
+        font-size: 2.5rem; /* Valor Dólar: 105px (Antes 5rem) */
+        /* Centraliza o texto verticalmente, se necessário */
+        line-height: 1.2; 
+        margin-top: 0.5rem; 
+    }
+    #cambio-valor small {
+        font-size: 1.2rem; /* Rótulo Dólar: 36px */
+    }
+    
+    /* Horários */
+    .hora_mundial > div { 
+        font-size: 1.2rem; /* Horários: 36px (Antes 1.5rem) */
+        margin-bottom: 0.8rem;
+    }
+    .hora_mundial small {
+        font-size: 0.8rem; /* Data/Fuso: 24px */
+    }
+
+    /* Previsão do Tempo */
+    #tempo-local {
+        font-size: 1.2rem; /* Local: 36px */
+    }
+    
+    #tempo-temp {
+        font-size: 5rem; /* Temperatura: 150px (Antes 8rem) */
+    }
+
+    #tempo-descricao {
+        font-size: 2.5rem; /* Descrição (texto e ícone) (Antes 4rem) */
+    }
+    
+    #tempo-descricao i {
+        font-size: 3rem; /* Ícone do tempo (Antes 5rem) */
+    }
+
+    /* Previsão de Dias */
+    .previsao-dia {
+        font-size: 0.9rem; 
+    }
+    .previsao-dia i {
+        font-size: 1.5rem; 
+    }
+    
+    /* Garante que o conteúdo de todos os grids está centralizado verticalmente */
+    .grid-container > section {
+        justify-content: center; 
+    }
+}
